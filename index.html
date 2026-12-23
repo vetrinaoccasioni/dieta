@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Mia Dieta Personalizzata di Bisesi Gianluca</title>
+<meta name="description" content="Crea la tua dieta personalizzata: imposta le calorie che vuoi assumere, dichiara patologie e preferenze e ricevi piani giornalieri e settimanali stampabili in PDF, con gli alimenti da evitare sempre segnalati.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Mia Dieta Personalizzata di Bisesi Gianluca">
+<meta property="og:title" content="La Mia Dieta Personalizzata di Bisesi Gianluca">
+<meta property="og:description" content="Piani alimentari su misura in base alle calorie che vuoi assumere, alle tue preferenze e alle patologie dichiarate: gli alimenti pericolosi vengono esclusi e segnalati.">
+<meta property="og:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La Mia Dieta Personalizzata di Bisesi Gianluca">
+<meta name="twitter:description" content="Piani alimentari giornalieri e settimanali personalizzati e stampabili in PDF.">
+<meta name="twitter:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#eef2f7;color:#16324f}
+header{background:linear-gradient(135deg,#0d2342,#1f4e79);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header .gym{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#ffd97a;font-weight:700}
+header h1{margin:2px 0 0;font-size:1.18rem;line-height:1.25}
+header .sub{font-size:.82rem;opacity:.85;margin-top:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0;max-width:860px;margin:0 auto}
+nav button{border:1px solid #b9c9da;background:#fff;color:#1f4e79;border-radius:999px;padding:7px 13px;font-size:.88rem;cursor:pointer;font-weight:600}
+nav button.on{background:#1f4e79;color:#fff;border-color:#1f4e79}
+main{max-width:860px;margin:0 auto;padding:14px 12px 60px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 5px rgba(13,35,66,.08)}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:#0d2342}
+.card h3{margin:14px 0 6px;font-size:.95rem;color:#1f4e79}
+label{display:block;font-size:.82rem;font-weight:600;color:#39506b;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #b9c9da;border-radius:9px;font-size:.95rem;background:#fff;color:#16324f}
+textarea{resize:vertical}
+.btn{display:inline-block;background:#1f4e79;color:#fff;border:none;border-radius:9px;padding:10px 16px;font-size:.92rem;cursor:pointer;font-weight:600;margin:4px 4px 4px 0;text-decoration:none}
+.btn.gold{background:#c98a12}.btn.red{background:#b03a2e}.btn.grey{background:#5d7186}.btn.small{padding:6px 11px;font-size:.83rem}
+.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border-bottom:1px solid #e2e9f1;padding:7px 6px;text-align:left;vertical-align:top}
+th{color:#39506b;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700}
+.pill.ok{background:#e2f4e5;color:#1e7a34}.pill.warn{background:#fdf0d5;color:#96660a}.pill.bad{background:#fbe3e0;color:#b03a2e}.pill.info{background:#e3ecf7;color:#1f4e79}
+.mut{color:#5d7186;font-size:.85rem}
+.big{font-size:1.5rem;font-weight:800;color:#0d2342}
+.prog{height:12px;background:#e2e9f1;border-radius:99px;overflow:hidden;margin:6px 0}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,#1f4e79,#c98a12)}
+.day{border:1px solid #d7e0ea;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fbfcfe}
+.day h3{margin:0 0 6px;color:#0d2342}
+.slot{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e9f1;font-size:.9rem}
+.slot:last-child{border-bottom:none}
+.check{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #e2e9f1}
+.check input{width:auto;margin-top:3px;transform:scale(1.25)}
+.modal{position:fixed;inset:0;background:rgba(10,25,45,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.sheet h2{margin:0 0 4px;color:#0d2342;font-size:1.05rem}
+.food{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eef2f7}
+.kcal{font-weight:800;color:#c98a12;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:0 12px 40px;color:#5d7186;font-size:.8rem;text-align:center}
+.hidden{display:none!important}
+.tester{background:#fff8e1;border:2px solid #e0a800;border-radius:14px;padding:14px 16px;margin:12px 0;text-align:center;box-shadow:0 1px 5px rgba(13,35,66,.08)}
+.tester .btn{background:#1f4e79;font-size:1rem;padding:12px 18px;border-radius:10px}
+.tester .strong{font-weight:800;margin:8px 0 2px;color:#0d2342}
+.tester .small{font-size:.85rem;color:#5d7186;margin:0}
+.avviso{background:#fdf0d5;border:1px solid #e8c96a;border-radius:12px;padding:10px 14px;font-size:.88rem;margin:12px 0}
+.pericolo{background:#fbe3e0;border:1px solid #e0a49c;border-radius:9px;padding:6px 10px;font-size:.85rem;color:#8c2b20;margin:5px 0;font-weight:600}
+#stampa{display:none}
+@media print{
+  body>*{display:none!important}
+  #stampa{display:block!important;color:#000;background:#fff;font-size:12pt}
+  #stampa h1{font-size:17pt;margin:0 0 4px}
+  #stampa h2{font-size:13pt;margin:16px 0 6px;color:#000}
+  #stampa h3{font-size:12pt;margin:10px 0 4px;color:#000}
+  #stampa table{font-size:11pt}
+  #stampa th,#stampa td{border-bottom:1px solid #999}
+  #stampa .nota{font-size:9.5pt;color:#333;border:1px solid #999;padding:8px;margin-top:16px}
+}
+</style>
+<script>window.goatcounter={path:function(p){return '/dieta'+p}}</script>
+<script data-goatcounter="https://vetrinaoccasioni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="gym">Benessere e alimentazione</div>
+  <h1>🥗 La Mia Dieta Personalizzata</h1>
+  <div class="sub">di Bisesi Gianluca — piani alimentari costruiti sulle calorie che vuoi assumere, sulle tue preferenze e sulle tue patologie</div>
+</header>
+
+<main>
+  <div class="tester">
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfJTS2Oi8ita6qamXRVQevJ0YNheMk2NVEzEkaOAszwXXUfFA/viewform" target="_blank" rel="noopener">🧪 Diventa tester — provala gratis in anteprima</a>
+    <p class="strong">Per te l'app sarà gratuita per sempre, in maniera illimitata.</p>
+    <p class="small">Lascia la tua email Gmail: ti invitiamo alla prova ufficiale su Google Play.</p>
+  </div>
+
+  <div class="avviso">⚕️ <b>Avviso:</b> Strumento informativo per organizzare i pasti: non sostituisce il parere del medico o del dietista, soprattutto in presenza di patologie.</div>
+
+  <nav id="tabs" style="padding:0 0 4px">
+    <button data-v="profilo" class="on">👤 Profilo</button>
+    <button data-v="giorno">📋 Piano giornaliero</button>
+    <button data-v="settimana">🗓️ Piano settimanale</button>
+    <button data-v="alimenti">🍎 Alimenti</button>
+  </nav>
+
+  <section id="v-profilo"></section>
+  <section id="v-giorno" class="hidden"></section>
+  <section id="v-settimana" class="hidden"></section>
+  <section id="v-alimenti" class="hidden"></section>
+</main>
+
+<footer>La Mia Dieta Personalizzata di Bisesi Gianluca · Profilo e piani restano salvati su questo dispositivo.<br>Strumento informativo per organizzare i pasti: non sostituisce il parere del medico o del dietista, soprattutto in presenza di patologie.</footer>
+
+<!-- Finestra scelta alimenti -->
+<div class="modal" id="foodModal">
+  <div class="sheet">
+    <h2 id="fmTitle">Aggiungi alimento</h2>
+    <p class="mut" id="fmMeal"></p>
+    <label>Cerca alimento</label>
+    <input id="fmSearch" placeholder="Es. pollo, riso, yogurt…">
+    <div id="fmList"></div>
+    <div id="fmDetail" class="hidden">
+      <h3 id="fmFoodName"></h3>
+      <p class="mut" id="fmFoodInfo"></p>
+      <div id="fmWarn"></div>
+      <label>Quantità (grammi)</label>
+      <input id="fmQty" type="number" min="1" value="100">
+      <p>Apporto di questa porzione: <span class="kcal" id="fmKcal">0 kcal</span></p>
+      <button class="btn gold" id="fmAdd">➕ Aggiungi al pasto</button>
+    </div>
+    <button class="btn grey" id="fmClose" style="margin-top:10px">Chiudi</button>
+  </div>
+</div>
+
+<div id="stampa"></div>
+
+<script>
+"use strict";
+const KEY='miaDietaGB1';
+const GIORNI=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+/* Database alimenti: [nome, kcal per 100 g, categoria, contiene_glutine, zuccheri_alti, vegetariano, vegano, porzione base in g] */
+const ALIMENTI=[
+/* Colazione */
+['Latte intero',64,'colazione',0,0,1,0,200],['Latte scremato',36,'colazione',0,0,1,0,200],
+['Yogurt greco 0%',57,'colazione',0,0,1,0,170],['Yogurt bianco intero',61,'colazione',0,0,1,0,125],
+['Fiocchi d\u2019avena',389,'colazione',0,0,1,1,40],['Fette biscottate',400,'colazione',1,0,1,0,32],
+['Fette biscottate senza glutine',390,'colazione',0,0,1,0,32],['Biscotti secchi',420,'colazione',1,1,1,0,30],
+['Corn flakes',370,'colazione',1,1,1,1,30],['Muesli con frutta secca',380,'colazione',1,1,1,1,40],
+['Marmellata',250,'colazione',0,1,1,1,20],['Miele',304,'colazione',0,1,1,0,15],
+['Succo di frutta',46,'colazione',0,1,1,1,200],['Spremuta d\u2019arancia',45,'colazione',0,0,1,1,200],
+['Crema di nocciole spalmabile',530,'colazione',0,1,1,0,15],
+/* Primi */
+['Pasta di semola (cruda)',371,'primo',1,0,1,1,80],['Pasta senza glutine (cruda)',360,'primo',0,0,1,1,80],
+['Riso basmati (crudo)',360,'primo',0,0,1,1,80],['Riso integrale (crudo)',362,'primo',0,0,1,1,80],
+['Gnocchi di patate',150,'primo',1,0,1,0,200],['Farro (crudo)',335,'primo',1,0,1,1,70],
+['Quinoa (cruda)',368,'primo',0,0,1,1,70],['Couscous (crudo)',376,'primo',1,0,1,1,70],
+['Polenta',130,'primo',0,0,1,1,200],['Minestrone di verdure',45,'primo',0,0,1,1,300],
+['Zuppa di legumi',90,'primo',0,0,1,1,300],['Pasta e fagioli',110,'primo',1,0,1,0,300],
+['Risotto ai funghi',140,'primo',0,0,1,0,250],['Lasagne alla bolognese',160,'primo',1,0,0,0,250],
+/* Secondi */
+['Petto di pollo',110,'secondo',0,0,0,0,150],['Petto di tacchino',111,'secondo',0,0,0,0,150],
+['Manzo magro',150,'secondo',0,0,0,0,150],['Lonza di maiale',140,'secondo',0,0,0,0,150],
+['Hamburger di manzo',250,'secondo',0,0,0,0,120],['Salmone',208,'secondo',0,0,0,0,150],
+['Tonno al naturale',116,'secondo',0,0,0,0,100],['Merluzzo',82,'secondo',0,0,0,0,180],
+['Orata',120,'secondo',0,0,0,0,180],['Sgombro',205,'secondo',0,0,0,0,120],
+['Uova intere',143,'secondo',0,0,1,0,110],['Frittata di verdure',150,'secondo',0,0,1,0,150],
+['Tofu',76,'secondo',0,0,1,1,120],['Tempeh',193,'secondo',0,0,1,1,100],
+['Seitan',143,'secondo',1,0,1,1,100],['Mozzarella',280,'secondo',0,0,1,0,100],
+['Ricotta',174,'secondo',0,0,1,0,120],['Parmigiano',431,'secondo',0,0,1,0,40],
+['Prosciutto cotto',145,'secondo',0,0,0,0,80],['Bresaola',151,'secondo',0,0,0,0,80],
+['Ceci cotti',164,'secondo',0,0,1,1,150],['Lenticchie cotte',116,'secondo',0,0,1,1,200],
+/* Contorni */
+['Insalata verde',15,'contorno',0,0,1,1,80],['Pomodori',18,'contorno',0,0,1,1,150],
+['Broccoli',34,'contorno',0,0,1,1,200],['Spinaci',23,'contorno',0,0,1,1,200],
+['Zucchine',17,'contorno',0,0,1,1,200],['Carote',41,'contorno',0,0,1,1,150],
+['Patate',77,'contorno',0,0,1,1,200],['Fagiolini',31,'contorno',0,0,1,1,200],
+['Peperoni',31,'contorno',0,0,1,1,150],['Melanzane',24,'contorno',0,0,1,1,200],
+['Zucca',26,'contorno',0,0,1,1,200],['Cavolfiore',25,'contorno',0,0,1,1,200],
+['Funghi champignon',22,'contorno',0,0,1,1,150],['Pane bianco',265,'contorno',1,0,1,1,50],
+['Pane integrale',247,'contorno',1,0,1,1,50],['Pane senza glutine',240,'contorno',0,0,1,1,50],
+['Olio extravergine d\u2019oliva',884,'contorno',0,0,1,1,10],
+/* Frutta */
+['Mela',52,'frutta',0,0,1,1,150],['Banana',89,'frutta',0,0,1,1,120],['Arancia',47,'frutta',0,0,1,1,150],
+['Pera',57,'frutta',0,0,1,1,150],['Kiwi',61,'frutta',0,0,1,1,100],['Fragole',32,'frutta',0,0,1,1,150],
+['Frutti di bosco',57,'frutta',0,0,1,1,100],['Uva',69,'frutta',0,1,1,1,150],
+['Anguria',30,'frutta',0,0,1,1,250],['Melone',34,'frutta',0,0,1,1,200],
+['Pesca',39,'frutta',0,0,1,1,150],['Albicocche',48,'frutta',0,0,1,1,120],
+/* Spuntini */
+['Mandorle',579,'spuntino',0,0,1,1,20],['Noci',654,'spuntino',0,0,1,1,20],
+['Nocciole',628,'spuntino',0,0,1,1,20],['Barretta ai cereali',380,'spuntino',1,1,1,0,35],
+['Crackers',420,'spuntino',1,0,1,0,30],['Grissini',430,'spuntino',1,0,1,1,30],
+['Popcorn',375,'spuntino',0,0,1,1,30],['Hummus di ceci',170,'spuntino',0,0,1,1,60],
+['Cioccolato fondente',546,'spuntino',0,1,1,0,20],
+/* Dolci */
+['Tiramisù',280,'dolce',1,1,1,0,100],['Gelato alla crema',207,'dolce',0,1,1,0,100],
+['Torta di mele',240,'dolce',1,1,1,0,80],['Budino al cioccolato',130,'dolce',0,1,1,0,120],
+['Cannoli siciliani',330,'dolce',1,1,1,0,90],['Panna cotta',190,'dolce',0,1,1,0,100]
+].map(a=>({nome:a[0],kcal:a[1],cat:a[2],glutine:!!a[3],zucch:!!a[4],veg:!!a[5],vegan:!!a[6],porz:a[7]}));
+const FOOD={};ALIMENTI.forEach(a=>FOOD[a.nome]=a);
+const SPLIT5={'Colazione':.20,'Spuntino':.05,'Pranzo':.35,'Merenda':.05,'Cena':.35};
+const SPLIT3={'Colazione':.25,'Pranzo':.40,'Cena':.35};
+function defState(){return {profilo:{nome:'',target:2000,celiaco:false,diabete:false,obiettivo:'mantenere',stile:'onnivoro',escludi:'',pasti:5},piano:null,settimana:null};}
+let S=(function(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profilo)return Object.assign(defState(),s);}catch(e){}return defState();})();
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let VIEW='profilo';
+function pastiList(){return S.profilo.pasti===3?['Colazione','Pranzo','Cena']:['Colazione','Spuntino','Pranzo','Merenda','Cena'];}
+function splitMap(){return S.profilo.pasti===3?SPLIT3:SPLIT5;}
+/* Pericoli per la patologia dichiarata: array di motivi (vuoto = alimento ok) */
+function pericoli(a){const p=S.profilo,r=[];if(!a)return r;
+ if(p.celiaco&&a.glutine)r.push('contiene glutine (celiachia)');
+ if(p.diabete&&a.zucch)r.push('zuccheri alti (diabete)');
+ return r;}
+function esclusoLibero(a){const t=(S.profilo.escludi||'').toLowerCase().split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+ return t.some(x=>a.nome.toLowerCase().includes(x));}
+/* Alimenti ammessi nelle proposte automatiche: niente pericoli, niente esclusioni libere, stile rispettato */
+function ammessi(){const p=S.profilo;return ALIMENTI.filter(a=>{
+ if(pericoli(a).length)return false;
+ if(esclusoLibero(a))return false;
+ if(p.stile==='vegetariano'&&!a.veg)return false;
+ if(p.stile==='vegano'&&!a.vegan)return false;
+ return true;});}
+function kcalDi(nome,g){const a=FOOD[nome];return a?Math.round(a.kcal*g/100):0;}
+function totalePiano(piano){if(!piano)return 0;let t=0;Object.keys(piano.pasti).forEach(k=>piano.pasti[k].forEach(i=>t+=kcalDi(i.nome,i.g)));return t;}
+
+/* ===== Generatore piani ===== */
+function pick(arr,evita){let pool=arr.filter(a=>!evita||!evita.includes(a.nome));if(!pool.length)pool=arr;if(!pool.length)return null;return pool[Math.floor(Math.random()*pool.length)];}
+function scalaVoci(voci,targetKcal){
+ /* voci: [{f:alimento, g:grammi, fisso:bool}] — scala le porzioni libere verso il target del pasto */
+ let tot=voci.reduce((s,v)=>s+v.f.kcal*v.g/100,0);if(tot<=0)return voci;
+ for(let giro=0;giro<2;giro++){
+   const libere=voci.filter(v=>!v.fisso);const kcalLib=libere.reduce((s,v)=>s+v.f.kcal*v.g/100,0);
+   const kcalFisse=tot-kcalLib;const bersaglio=Math.max(0,targetKcal-kcalFisse);
+   if(kcalLib<=0)break;const f=bersaglio/kcalLib;
+   libere.forEach(v=>{v.g=Math.max(10,Math.min(v.f.porz*2.2,Math.round(v.g*f/5)*5));});
+   tot=voci.reduce((s,v)=>s+v.f.kcal*v.g/100,0);
+ }
+ return voci;}
+function componiPasto(pasto,targetKcal,ok,evitaPrimo){
+ const by=c=>ok.filter(a=>a.cat===c);let voci=[];
+ const aggiungi=(a,fisso)=>{if(a)voci.push({f:a,g:a.porz,fisso:!!fisso});};
+ if(pasto==='Colazione'){const c=by('colazione');const a1=pick(c),a2=pick(c,a1?[a1.nome]:null);aggiungi(a1);aggiungi(a2);}
+ else if(pasto==='Spuntino'||pasto==='Merenda'){aggiungi(pick(by('frutta').concat(by('spuntino'))));}
+ else if(pasto==='Pranzo'){
+   aggiungi(pick(by('primo'),evitaPrimo));aggiungi(pick(by('secondo')));
+   aggiungi(pick(by('contorno').filter(a=>!a.nome.startsWith('Pane')&&a.nome.indexOf('Olio')!==0)));
+   aggiungi(FOOD['Olio extravergine d\u2019oliva'],true);
+ } else if(pasto==='Cena'){
+   aggiungi(pick(by('secondo')));aggiungi(pick(by('contorno').filter(a=>!a.nome.startsWith('Pane')&&a.nome.indexOf('Olio')!==0)));
+   aggiungi(pick(by('contorno').filter(a=>a.nome.startsWith('Pane'))));aggiungi(FOOD['Olio extravergine d\u2019oliva'],true);
+ }
+ scalaVoci(voci,targetKcal);
+ return voci.map(v=>({nome:v.f.nome,g:v.g}));}
+function generaGiorno(evitaPrimo){
+ const ok=ammessi(),sm=splitMap(),target=S.profilo.target||2000,pasti={};
+ pastiList().forEach(p=>{pasti[p]=componiPasto(p,Math.round(target*sm[p]),ok,evitaPrimo);});
+ const primo=(pasti['Pranzo']||[]).map(i=>FOOD[i.nome]).filter(a=>a&&a.cat==='primo')[0];
+ return {pasti:pasti,primoNome:primo?primo.nome:null};}
+function generaSettimana(){const out=[];let evita=null;
+ for(let d=0;d<7;d++){const g=generaGiorno(evita);out.push({giorno:GIORNI[d],pasti:g.pasti});evita=g.primoNome?[g.primoNome]:null;}
+ return out;}
+
+/* ===== Navigazione ===== */
+function show(v){VIEW=v;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ ['profilo','giorno','settimana','alimenti'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));render();}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function render(){if(VIEW==='profilo')rProfilo();else if(VIEW==='giorno')rGiorno();else if(VIEW==='settimana')rSettimana();else rAlimenti();}
+
+/* ===== Profilo ===== */
+function rProfilo(){const p=S.profilo;const el=$('v-profilo');
+ const escl=[];if(p.celiaco)escl.push('senza glutine');if(p.diabete)escl.push('senza zuccheri alti');
+ el.innerHTML='<div class="card"><h2>👤 Il tuo profilo</h2>'
+ +'<label>Il tuo nome</label><input id="pNome" value="'+esc(p.nome)+'" placeholder="Es. Mario Rossi">'
+ +'<label>Calorie giornaliere che vuoi assumere (kcal)</label><input id="pTarget" type="number" min="800" max="6000" step="50" value="'+p.target+'">'
+ +'<h3>⚕️ Patologie dichiarate</h3>'
+ +'<label class="check"><input type="checkbox" id="pCeliaco"'+(p.celiaco?' checked':'')+'><span><b>Celiachia</b> — dalle proposte automatiche escludo gli alimenti con glutine e te li segnalo se li aggiungi a mano.</span></label>'
+ +'<label class="check"><input type="checkbox" id="pDiabete"'+(p.diabete?' checked':'')+'><span><b>Diabete</b> — dalle proposte automatiche escludo gli alimenti con zuccheri alti e te li segnalo se li aggiungi a mano.</span></label>'
+ +'<p class="mut">Se non spunti nessuna casella, nessuna patologia risulta dichiarata.</p>'
+ +(escl.length?'<p><span class="pill info">Esclusioni attive nelle proposte: '+escl.join(' · ')+'</span></p>':'')
+ +'<h3>🎯 Preferenze per la dieta ideale</h3>'
+ +'<div class="grid"><div><label>Obiettivo</label><select id="pObiettivo">'
+ +[['perdere','Perdere peso'],['mantenere','Mantenere il peso'],['massa','Aumentare la massa']].map(o=>'<option value="'+o[0]+'"'+(p.obiettivo===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')
+ +'</select></div><div><label>Stile alimentare</label><select id="pStile">'
+ +[['onnivoro','Onnivoro'],['vegetariano','Vegetariano'],['vegano','Vegano']].map(o=>'<option value="'+o[0]+'"'+(p.stile===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')
+ +'</select></div></div>'
+ +'<label>Alimenti da escludere (separati da virgola)</label><input id="pEscludi" value="'+esc(p.escludi)+'" placeholder="Es. pesce, funghi, latte">'
+ +'<label>Numero di pasti al giorno</label><select id="pPasti">'
+ +'<option value="3"'+(p.pasti===3?' selected':'')+'>3 pasti (colazione, pranzo, cena)</option>'
+ +'<option value="5"'+(p.pasti===5?' selected':'')+'>5 pasti (con spuntino e merenda)</option></select>'
+ +'<p style="margin-top:12px"><button class="btn gold" onclick="saveProfilo()">💾 Salva profilo</button> '
+ +'<button class="btn" onclick="saveProfilo();show(\'giorno\')">🍽️ Vai al piano giornaliero</button></p>'
+ +'<p class="mut">Il profilo si salva su questo dispositivo. Dopo averlo salvato, genera il piano giornaliero o quello settimanale: le porzioni vengono scalate per avvicinarsi alle calorie che hai impostato.</p></div>';}
+function saveProfilo(){const p=S.profilo;
+ p.nome=$('pNome').value.trim();const t=parseInt($('pTarget').value);if(t>0)p.target=t;
+ p.celiaco=$('pCeliaco').checked;p.diabete=$('pDiabete').checked;
+ p.obiettivo=$('pObiettivo').value;p.stile=$('pStile').value;p.escludi=$('pEscludi').value;
+ const np=parseInt($('pPasti').value);if(np!==p.pasti){p.pasti=np;}
+ save();render();alert('Profilo salvato ✅');}
+
+/* ===== Blocchi pasti (riusati da giorno, settimana e stampa) ===== */
+function rigaVoce(pasto,voce,ix,modificabile){
+ const a=FOOD[voce.nome];const per=pericoli(a);
+ let h='<div class="slot"><span>'+esc(voce.nome)+' · '+voce.g+' g'
+ +(per.length?'<div class="pericolo">⚠️ Alimento da evitare: '+per.join(' · ')+'</div>':'')
+ +'</span><span><span class="kcal">'+kcalDi(voce.nome,voce.g)+' kcal</span>'
+ +(modificabile?' <button class="btn small red" onclick="delFood(\''+pasto+'\','+ix+')">✕</button>':'')
+ +'</span></div>';return h;}
+function bloccoPasto(pasto,voci,modificabile){
+ const sub=voci.reduce((s,i)=>s+kcalDi(i.nome,i.g),0);
+ return '<div class="card"><h2>'+pasto+' <span class="kcal" style="float:right">'+Math.round(sub)+' kcal</span></h2>'
+ +(voci.map((v,ix)=>rigaVoce(pasto,v,ix,modificabile)).join('')||'<p class="mut">Nessun alimento.</p>')
+ +(modificabile?'<button class="btn" onclick="openFood(\''+pasto+'\')">＋ Aggiungi alimento</button>':'')+'</div>';}
+
+/* ===== Piano giornaliero ===== */
+function pianoVuoto(){const pasti={};pastiList().forEach(p=>pasti[p]=[]);return {pasti:pasti,primoNome:null};}
+function rGiorno(){const el=$('v-giorno');const p=S.profilo;
+ if(!S.piano){el.innerHTML='<div class="card"><h2>📋 Piano giornaliero</h2>'
+  +'<p class="mut">Non hai ancora un piano: lo compongo io in base al tuo profilo — <b>'+p.target+' kcal</b> al giorno'
+  +(p.celiaco?', <b>senza glutine</b>':'')+(p.diabete?', <b>senza zuccheri alti</b>':'')+', stile '+esc(p.stile)+', '+p.pasti+' pasti.</p>'
+  +'<button class="btn gold" onclick="rigeneraGiorno()">✨ Genera il piano di oggi</button> '
+  +'<button class="btn grey" onclick="pianoManuale()">✏️ Parti da un piano vuoto</button></div>';return;}
+ const tot=totalePiano(S.piano);const scarto=tot-p.target;const perc=Math.min(100,Math.round(tot/p.target*100));
+ let h='<div class="card"><h2>📋 Piano giornaliero'+(p.nome?' di '+esc(p.nome):'')+'</h2>'
+ +'<p style="margin:4px 0">Totale piano: <span class="big">'+tot+' kcal</span> <span class="mut">su '+p.target+' kcal impostate ('+perc+'%) — scarto '+(scarto>0?'+':'')+scarto+' kcal</span></p>'
+ +'<div class="prog"><i style="width:'+perc+'%"></i></div>'
+ +'<button class="btn gold" onclick="rigeneraGiorno()">🔄 Rigenera</button> '
+ +'<button class="btn" onclick="stampaGiorno()">🖨️ Stampa o salva il piano in PDF</button> '
+ +'<button class="btn grey" onclick="svuotaGiorno()">Svuota tutto</button>'
+ +'<p class="mut">Puoi aggiungere o togliere alimenti pasto per pasto: se un alimento è pericoloso per la patologia che hai dichiarato, te lo segnalo con un avviso rosso (segnalazione, non blocco).</p></div>';
+ pastiList().forEach(pasto=>{h+=bloccoPasto(pasto,S.piano.pasti[pasto]||[],true);});
+ el.innerHTML=h;}
+function rigeneraGiorno(){S.piano=generaGiorno();save();render();}
+function pianoManuale(){S.piano=pianoVuoto();save();render();}
+function svuotaGiorno(){if(!confirm('Svuotare tutto il piano giornaliero?'))return;S.piano=pianoVuoto();save();render();}
+function delFood(pasto,ix){S.piano.pasti[pasto].splice(ix,1);save();render();}
+
+/* ===== Piano settimanale ===== */
+function rSettimana(){const el=$('v-settimana');
+ if(!S.settimana){el.innerHTML='<div class="card"><h2>🗓️ Piano settimanale</h2>'
+  +'<p class="mut">Genero sette giorni di dieta con varietà: lo stesso primo non si ripete mai due giorni di fila e le porzioni seguono le calorie del tuo profilo ('+S.profilo.target+' kcal al giorno).</p>'
+  +'<button class="btn gold" onclick="rigeneraSettimana()">✨ Genera la settimana</button></div>';return;}
+ let h='<div class="card"><h2>🗓️ Piano settimanale'+(S.profilo.nome?' di '+esc(S.profilo.nome):'')+'</h2>'
+ +'<button class="btn gold" onclick="rigeneraSettimana()">🔄 Rigenera settimana</button> '
+ +'<button class="btn" onclick="stampaSettimana()">🖨️ Stampa o salva la settimana in PDF</button></div>';
+ S.settimana.forEach(g=>{const tot=totalePiano(g);
+  h+='<div class="card"><h2>'+g.giorno+' <span class="kcal" style="float:right">'+tot+' kcal</span></h2>';
+  pastiList().forEach(pasto=>{const voci=g.pasti[pasto]||[];const sub=voci.reduce((s,i)=>s+kcalDi(i.nome,i.g),0);
+   h+='<h3>'+pasto+' <span class="mut">('+Math.round(sub)+' kcal)</span></h3>'
+   +(voci.map(v=>{const per=pericoli(FOOD[v.nome]);
+     return '<div class="slot"><span>'+esc(v.nome)+' · '+v.g+' g'+(per.length?'<div class="pericolo">⚠️ Alimento da evitare: '+per.join(' · ')+'</div>':'')+'</span><span class="kcal">'+kcalDi(v.nome,v.g)+' kcal</span></div>';}).join('')||'<p class="mut">Nessun alimento.</p>');});
+  h+='</div>';});
+ el.innerHTML=h;}
+function rigeneraSettimana(){S.settimana=generaSettimana();save();render();}
+
+/* ===== Elenco alimenti ===== */
+function rAlimenti(){const el=$('v-alimenti');
+ el.innerHTML='<div class="card"><h2>🍎 Alimenti disponibili ('+ALIMENTI.length+')</h2>'
+ +'<p class="mut">Valori per 100 g. Le sigle indicano: <span class="pill bad">glutine</span> alimento con glutine · <span class="pill warn">zuccheri alti</span> da evitare per il diabete · <span class="pill ok">vegetariano</span> · <span class="pill info">vegano</span>. Gli alimenti pericolosi per la tua patologia dichiarata sono esclusi dalle proposte automatiche.</p>'
+ +'<label>Cerca alimento</label><input id="alSearch" placeholder="Es. riso, pollo, yogurt…" oninput="rAlimentiLista(this.value)"><div id="alList"></div></div>';
+ rAlimentiLista('');}
+function rAlimentiLista(q){const box=$('alList');if(!box)return;
+ const list=ALIMENTI.filter(a=>a.nome.toLowerCase().includes((q||'').toLowerCase()));
+ box.innerHTML=list.map(a=>'<div class="food"><span><b>'+esc(a.nome)+'</b> <span class="mut">('+a.cat+')</span><br>'
+ +(a.glutine?'<span class="pill bad">glutine</span> ':'')+(a.zucch?'<span class="pill warn">zuccheri alti</span> ':'')
+ +(a.vegan?'<span class="pill info">vegano</span>':a.veg?'<span class="pill ok">vegetariano</span>':'')
+ +'</span><span class="kcal">'+a.kcal+' kcal</span></div>').join('')||'<p class="mut">Nessun alimento trovato.</p>';}
+
+/* ===== Aggiunta manuale (finestra) ===== */
+let fmMeal=null,fmFood=null;
+function openFood(pasto){if(!S.piano)S.piano=pianoVuoto();fmMeal=pasto;fmFood=null;
+ $('fmMeal').textContent='Pasto: '+pasto;$('fmDetail').classList.add('hidden');$('fmSearch').value='';
+ fmRenderList('');$('foodModal').classList.add('open');}
+function fmRenderList(q){const list=ALIMENTI.filter(a=>a.nome.toLowerCase().includes(q.toLowerCase()));
+ $('fmList').innerHTML=list.map(a=>{const per=pericoli(a);
+  return '<div class="food"><span><b>'+esc(a.nome)+'</b> <span class="mut">('+a.cat+')</span>'
+  +(per.length?'<div class="pericolo">⚠️ Alimento da evitare: '+per.join(' · ')+'</div>':'')
+  +'</span><span><span class="kcal">'+a.kcal+' kcal</span> <button class="btn small" onclick="fmPick(\''+esc(a.nome).replace(/'/g,"\\'")+'\')">Scegli</button></span></div>';}).join('')
+  ||'<p class="mut">Nessun alimento trovato.</p>';}
+function fmPick(nome){fmFood=FOOD[nome];if(!fmFood)return;$('fmDetail').classList.remove('hidden');
+ $('fmFoodName').textContent=fmFood.nome;
+ $('fmFoodInfo').textContent=fmFood.kcal+' kcal per 100 g · categoria '+fmFood.cat+' · porzione consigliata '+fmFood.porz+' g';
+ const per=pericoli(fmFood);
+ $('fmWarn').innerHTML=per.length?'<div class="pericolo">⚠️ Alimento da evitare: '+per.join(' · ')+'. Puoi aggiungerlo lo stesso, ma è segnalato come pericoloso per la tua patologia.</div>':'';
+ $('fmQty').value=fmFood.porz;fmCalc();}
+function fmCalc(){if(!fmFood)return;const g=parseFloat($('fmQty').value)||0;$('fmKcal').textContent=Math.round(fmFood.kcal*g/100)+' kcal';}
+$('fmSearch').addEventListener('input',e=>fmRenderList(e.target.value));
+$('fmQty').addEventListener('input',fmCalc);
+$('fmClose').onclick=()=>$('foodModal').classList.remove('open');
+$('fmAdd').onclick=()=>{if(!fmFood||!fmMeal)return;const g=parseFloat($('fmQty').value)||0;if(g<=0)return;
+ if(!S.piano)S.piano=pianoVuoto();if(!S.piano.pasti[fmMeal])S.piano.pasti[fmMeal]=[];
+ S.piano.pasti[fmMeal].push({nome:fmFood.nome,g:g});save();$('foodModal').classList.remove('open');render();};
+
+/* ===== Stampa / PDF ===== */
+function intestazioneStampa(titolo){const p=S.profilo;
+ const pat=[];if(p.celiaco)pat.push('Celiachia');if(p.diabete)pat.push('Diabete');
+ const ob={'perdere':'Perdere peso','mantenere':'Mantenere il peso','massa':'Aumentare la massa'}[p.obiettivo]||p.obiettivo;
+ return '<h1>'+titolo+'</h1><p>La Mia Dieta Personalizzata di Bisesi Gianluca</p>'
+ +'<p><b>Nome:</b> '+esc(p.nome||'—')+' · <b>Obiettivo calorico:</b> '+p.target+' kcal al giorno · <b>Obiettivo:</b> '+esc(ob)
+ +' · <b>Stile:</b> '+esc(p.stile)+' · <b>Pasti:</b> '+p.pasti+'<br><b>Patologie dichiarate:</b> '+(pat.length?pat.join(', '):'nessuna')
+ +(p.escludi?'<br><b>Alimenti esclusi:</b> '+esc(p.escludi):'')+'</p>';}
+function tabellaPiano(pasti){let h='';
+ pastiList().forEach(pasto=>{const voci=pasti[pasto]||[];const sub=voci.reduce((s,i)=>s+kcalDi(i.nome,i.g),0);
+  h+='<h3>'+pasto+' — '+Math.round(sub)+' kcal</h3><table><tr><th>Alimento</th><th>Quantità</th><th>Calorie</th><th>Note</th></tr>'
+  +voci.map(v=>{const per=pericoli(FOOD[v.nome]);
+    return '<tr><td>'+esc(v.nome)+'</td><td>'+v.g+' g</td><td>'+kcalDi(v.nome,v.g)+' kcal</td><td>'+(per.length?'⚠️ Da evitare: '+per.join(' · '):'')+'</td></tr>';}).join('')
+  +'</table>';});
+ return h;}
+function notaStampa(){return '<div class="nota">Strumento informativo per organizzare i pasti: non sostituisce il parere del medico o del dietista, soprattutto in presenza di patologie. Valori nutrizionali medi per 100 g di alimento.</div>';}
+function stampaGiorno(){if(!S.piano){alert('Genera prima il piano giornaliero.');return;}
+ $('stampa').innerHTML=intestazioneStampa('Piano alimentare giornaliero')
+ +tabellaPiano(S.piano.pasti)
+ +'<p><b>Totale del piano: '+totalePiano(S.piano)+' kcal</b> (obiettivo: '+S.profilo.target+' kcal)</p>'+notaStampa();
+ window.print();}
+function stampaSettimana(){if(!S.settimana){alert('Genera prima il piano settimanale.');return;}
+ let h=intestazioneStampa('Piano alimentare settimanale');
+ S.settimana.forEach(g=>{h+='<h2>'+g.giorno+' — totale '+totalePiano(g)+' kcal</h2>'+tabellaPiano(g.pasti);});
+ $('stampa').innerHTML=h+notaStampa();window.print();}
+
+/* ===== Avvio ===== */
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+</script>
+</body>
+</html>
